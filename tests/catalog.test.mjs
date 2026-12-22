@@ -1,7 +1,8 @@
+import {URL} from 'node:url';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import test from 'node:test';
-import {Catalog, CatalogError, parseDefinition} from '../dist/index.js';
+import {test, vi} from 'vitest';
+import {Catalog, CatalogError, parseDefinition} from '../src/catalog.js';
 import {stackFunctions} from '../examples/stack-host.mjs';
 
 const read = path => readFileSync(new URL('../examples/' + path, import.meta.url), 'utf8');
@@ -85,12 +86,12 @@ for (const [path, mutate] of [
   });
 }
 
-test('never invoke or fetch references while validating', t => {
-  const fetch = t.mock.method(globalThis, 'fetch', () => { throw new Error('Unexpected fetch'); });
+test('never invoke or fetch references while validating', () => {
+  const fetch = vi.spyOn(globalThis, 'fetch').mockImplementation( () => { throw new Error('Unexpected fetch'); });
   const data = definition();
   data.operations[0].implementationRef = 'https://example.invalid/function';
   assert.throws(() => parseDefinition(JSON.stringify(data), refs), errorAt('stack', '$.operations[0].implementationRef'));
-  assert.equal(fetch.mock.callCount(), 0);
+  assert.equal(fetch.mock.calls.length, 0); fetch.mockRestore();
   assert.throws(() => parseDefinition('id: [broken', refs, 'yaml'), errorAt('<unparsed>', '$'));
 });
 

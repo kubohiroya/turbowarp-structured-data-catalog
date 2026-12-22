@@ -1,0 +1,64 @@
+{
+  "formatVersion": 1,
+  "id": "kubohiroyastructureddatacatalog",
+  "blocks": [
+    {
+      "opcode": "getDefinition",
+      "blockType": "REPORTER",
+      "arguments": [
+        {
+          "id": "ID",
+          "type": "STRING"
+        },
+        {
+          "id": "VERSION",
+          "type": "STRING"
+        }
+      ]
+    },
+    {
+      "opcode": "initialValue",
+      "blockType": "REPORTER",
+      "arguments": [
+        {
+          "id": "ID",
+          "type": "STRING"
+        },
+        {
+          "id": "VERSION",
+          "type": "STRING"
+        }
+      ]
+    },
+    {
+      "opcode": "listDefinitions",
+      "blockType": "REPORTER",
+      "arguments": []
+    },
+    {
+      "opcode": "operationIds",
+      "blockType": "REPORTER",
+      "arguments": [
+        {
+          "id": "ID",
+          "type": "STRING"
+        },
+        {
+          "id": "VERSION",
+          "type": "STRING"
+        }
+      ]
+    },
+    {
+      "opcode": "validateDefinition",
+      "blockType": "REPORTER",
+      "arguments": [
+        {
+          "id": "SOURCE",
+          "type": "STRING"
+        }
+      ]
+    }
+  ],
+  "menus": []
+}

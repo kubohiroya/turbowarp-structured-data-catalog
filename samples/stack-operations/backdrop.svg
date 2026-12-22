@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+<rect width="480" height="360" fill="#eef7f7"/>
+<g font-family="sans-serif" fill="#14485a">
+<text x="32" y="48" font-size="14" font-weight="bold">STRUCTURED DATA CATALOG</text>
+<text x="32" y="90" font-size="30" font-weight="bold">What can a stack do?</text>
+<text x="32" y="132" font-size="17">Click the green flag to inspect stack 1.0.0.</text>
+<text x="32" y="237" font-size="16">Which operation reads the top without removing it?</text>
+<text x="32" y="274" font-size="16">Change stack to queue and run again.</text>
+<text x="32" y="311" font-size="16">How does the order of removal change?</text>
+</g></svg>

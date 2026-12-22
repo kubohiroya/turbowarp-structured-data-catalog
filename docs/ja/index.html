@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>構造化データカタログ · TurboWarp Plus</title>
+<script defer src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script>
+<style>
+:root { color-scheme: light dark; --ink:#155968; --rule:#96b8b8; }
+@media (prefers-color-scheme:dark) { :root { --ink:#80e2d6; --rule:#487479; } }
+main { max-width: 48rem; margin: 2rem auto; padding: 1rem; font: 1.05rem/1.7 system-ui,sans-serif; overflow-wrap:anywhere; }
+a,h1 { color:var(--ink); }
+article { border-top:1px solid var(--rule); padding-block:1rem; scroll-margin-top:6rem; }
+article:target { border-left:4px solid var(--ink); padding-left:1em; }
+</style>
+</head>
+<body><main>
+<nav><a href="../">English</a> · <a href="https://github.com/kubohiroya/turbowarp-structured-data-catalog">GitHub</a></nav>
+<h1>構造化データカタログ</h1>
+<p>配列（array）、スタック（stack）、キュー（queue）、グラフ（graph）の版 1.0.0 を参照できます。サンドボックスで読み込み、定義のIDと版を指定します。未知のIDや版には診断を返します。</p>
+<p><a href="../dist/structured-data-catalog.js">拡張を取得</a> · <a href="https://turbowarp.org/editor?project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-structured-data-catalog%2Fsamples%2Fstack-operations.sb3">Editorで開く</a> · <a href="../samples/stack-operations.sb3">SB3</a></p>
+<p>緑の旗を押すと push, pop, peek, isEmpty と表示されます。stack を queue に変えて比べましょう。</p>
+<section id="extension-block-reference"><h2>ブロック一覧</h2>
+<article id="block-listDefinitions"><h3><a href="#block-listDefinitions">カタログの一覧をJSONで取得</a></h3>
+<p>ID、完全な版、日英の名前の一覧を返します。</p><code>REPORTER / listDefinitions</code>
+</article>
+<article id="block-getDefinition"><h3><a href="#block-getDefinition">[ID] の版 [VERSION] の定義をJSONで取得</a></h3>
+<p>制約や推奨表示を含む定義全体を返します。</p><code>REPORTER / getDefinition</code>
+<p>初期設定　<code>ID = stack, VERSION = 1.0.0</code></p></article>
+<article id="block-initialValue"><h3><a href="#block-initialValue">[ID] の版 [VERSION] の初期値をJSONで取得</a></h3>
+<p>新しいインスタンス用に初期値を返します。</p><code>REPORTER / initialValue</code>
+<p>初期設定　<code>ID = stack, VERSION = 1.0.0</code></p></article>
+<article id="block-operationIds"><h3><a href="#block-operationIds">[ID] の版 [VERSION] の操作一覧</a></h3>
+<p>操作IDを宣言順にカンマ区切りで返します。</p><code>REPORTER / operationIds</code>
+<p>初期設定　<code>ID = stack, VERSION = 1.0.0</code></p></article>
+<article id="block-validateDefinition"><h3><a href="#block-validateDefinition">カタログのYAMLかJSON [SOURCE] を検査</a></h3>
+<p>正常ならOK、失敗時は診断を返します。同梱の参照一覧を使用し、登録は行いません。</p><code>REPORTER / validateDefinition</code>
+<p>初期設定　<code>SOURCE = id: stack</code></p></article>
+</section>
+</main></body></html>

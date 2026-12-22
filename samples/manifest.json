@@ -1,0 +1,17 @@
+{
+  "baseURL": "https://kubohiroya.github.io/turbowarp-structured-data-catalog/",
+  "extension": {
+    "id": "kubohiroyastructureddatacatalog",
+    "bundle": "dist/structured-data-catalog.js",
+    "unsandboxed": false
+  },
+  "samples": [
+    {
+      "name": "stack-operations",
+      "title": "Discover stack operations",
+      "expected": {
+        "operations": "push, pop, peek, isEmpty"
+      }
+    }
+  ]
+}
