@@ -32,25 +32,25 @@ ID、完全な版、日英の名前の一覧を返します。
 
 制約や推奨表示を含む定義全体を返します。
 
-`getDefinition` · REPORTER · `ID = stack, VERSION = 1.0.0`
+`getDefinition` · REPORTER · `ID (STRING) = stack, VERSION (STRING) = 1.0.0`
 
 ### [`[ID] の版 [VERSION] の初期値をJSONで取得`](https://kubohiroya.github.io/turbowarp-structured-data-catalog/ja/#block-initialValue)
 
 新しいインスタンス用に初期値を返します。
 
-`initialValue` · REPORTER · `ID = stack, VERSION = 1.0.0`
+`initialValue` · REPORTER · `ID (STRING) = stack, VERSION (STRING) = 1.0.0`
 
 ### [`[ID] の版 [VERSION] の操作一覧`](https://kubohiroya.github.io/turbowarp-structured-data-catalog/ja/#block-operationIds)
 
 操作IDを宣言順にカンマ区切りで返します。
 
-`operationIds` · REPORTER · `ID = stack, VERSION = 1.0.0`
+`operationIds` · REPORTER · `ID (STRING) = stack, VERSION (STRING) = 1.0.0`
 
 ### [`カタログのYAMLかJSON [SOURCE] を検査`](https://kubohiroya.github.io/turbowarp-structured-data-catalog/ja/#block-validateDefinition)
 
 正常ならOK、失敗時は診断を返します。同梱の参照一覧を使用し、登録は行いません。
 
-`validateDefinition` · REPORTER · `SOURCE = id: stack`
+`validateDefinition` · REPORTER · `SOURCE (STRING) = id: stack`
 
 <!-- END GENERATED BLOCKS -->
 

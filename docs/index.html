@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Structured Data Catalog · TurboWarp Plus</title>
-<script defer src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script>
+<script type="module" src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script>
 <style>
 :root { color-scheme: light dark; --ink:#155968; --rule:#96b8b8; }
 @media (prefers-color-scheme:dark) { :root { --ink:#80e2d6; --rule:#487479; } }
@@ -21,20 +21,21 @@ article:target { border-left:4px solid var(--ink); padding-left:1em; }
 <p><a href="./dist/structured-data-catalog.js">Download extension</a> · <a href="https://turbowarp.org/editor?project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-structured-data-catalog%2Fsamples%2Fstack-operations.sb3">Open in TurboWarp Editor</a> · <a href="./samples/stack-operations.sb3">SB3</a></p>
 <p>Click the green flag to see push, pop, peek, isEmpty. Change stack to queue and compare the operations.</p>
 <section id="extension-block-reference"><h2>Block reference</h2>
+<nav aria-label="Block contents"><ul><li><a href="#block-listDefinitions">catalog entries as JSON</a></li><li><a href="#block-getDefinition">definition of [ID] version [VERSION] as JSON</a></li><li><a href="#block-initialValue">initial value of [ID] version [VERSION] as JSON</a></li><li><a href="#block-operationIds">operations of [ID] version [VERSION]</a></li><li><a href="#block-validateDefinition">check catalog YAML or JSON [SOURCE]</a></li></ul></nav>
 <article id="block-listDefinitions"><h3><a href="#block-listDefinitions">catalog entries as JSON</a></h3>
 <p>List IDs, exact versions and bilingual names.</p><code>REPORTER / listDefinitions</code>
 </article>
 <article id="block-getDefinition"><h3><a href="#block-getDefinition">definition of [ID] version [VERSION] as JSON</a></h3>
 <p>Read the full definition, including constraints and display hints.</p><code>REPORTER / getDefinition</code>
-<p>Defaults · <code>ID = stack, VERSION = 1.0.0</code></p></article>
+<p>Defaults · <code>ID (STRING) = stack, VERSION (STRING) = 1.0.0</code></p></article>
 <article id="block-initialValue"><h3><a href="#block-initialValue">initial value of [ID] version [VERSION] as JSON</a></h3>
 <p>Return the initial value for a new instance.</p><code>REPORTER / initialValue</code>
-<p>Defaults · <code>ID = stack, VERSION = 1.0.0</code></p></article>
+<p>Defaults · <code>ID (STRING) = stack, VERSION (STRING) = 1.0.0</code></p></article>
 <article id="block-operationIds"><h3><a href="#block-operationIds">operations of [ID] version [VERSION]</a></h3>
 <p>Show operation IDs in declaration order, separated by commas.</p><code>REPORTER / operationIds</code>
-<p>Defaults · <code>ID = stack, VERSION = 1.0.0</code></p></article>
+<p>Defaults · <code>ID (STRING) = stack, VERSION (STRING) = 1.0.0</code></p></article>
 <article id="block-validateDefinition"><h3><a href="#block-validateDefinition">check catalog YAML or JSON [SOURCE]</a></h3>
 <p>Return OK or a diagnostic. References use the bundled example inventory. No registration occurs.</p><code>REPORTER / validateDefinition</code>
-<p>Defaults · <code>SOURCE = id: stack</code></p></article>
+<p>Defaults · <code>SOURCE (STRING) = id: stack</code></p></article>
 </section>
 </main></body></html>

@@ -39,15 +39,17 @@ for (const lang of ['en', 'ja']) {
   assert.ok(source.includes(start) && source.includes(end));
   const markdown = [];
   const sections = [];
+  const links = [];
   for (const block of definitions.blocks) {
     const {opcode} = block;
     const localized = ja ? japanese.blocks[opcode as keyof typeof japanese.blocks] : block;
     const {text, description} = localized;
     const anchor = 'block-' + opcode;
     const defaults = Object.entries(block.arguments)
-      .map(([key, arg]) => key + ' = ' + arg.defaultValue).join(', ');
+      .map(([key, arg]) => key + ' (' + arg.type + ') = ' + arg.defaultValue).join(', ');
     markdown.push('### [`' + text + '`](' + docs + '#' + anchor + ')\n\n' + description +
       '\n\n`' + opcode + '` · ' + block.blockType + (defaults ? ' · `' + defaults + '`' : ''));
+    links.push(`<li><a href="#${anchor}">${escape(text)}</a></li>`);
     sections.push(`<article id="${anchor}"><h3><a href="#${anchor}">${escape(text)}</a></h3>
 <p>${escape(description)}</p><code>${block.blockType} / ${opcode}</code>
 ${defaults ? '<p>' + (ja ? '初期設定　' : 'Defaults · ') + '<code>' + escape(defaults) + '</code></p>' : ''}</article>`);
@@ -66,7 +68,7 @@ ${defaults ? '<p>' + (ja ? '初期設定　' : 'Defaults · ') + '<code>' + esca
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} · TurboWarp Plus</title>
-<script defer src="${policy.sharedSiteHeader}"></script>
+<script type="module" src="${policy.sharedSiteHeader}"></script>
 <style>
 :root { color-scheme: light dark; --ink:#155968; --rule:#96b8b8; }
 @media (prefers-color-scheme:dark) { :root { --ink:#80e2d6; --rule:#487479; } }
@@ -83,6 +85,7 @@ article:target { border-left:4px solid var(--ink); padding-left:1em; }
 <p><a href="${base}${samples.extension.bundle}">${ja ? '拡張を取得' : 'Download extension'}</a> · <a href="${open}">${ja ? 'Editorで開く' : 'Open in TurboWarp Editor'}</a> · <a href="${base}${project}">SB3</a></p>
 <p>${lesson}</p>
 <section id="extension-block-reference"><h2>${ja ? 'ブロック一覧' : 'Block reference'}</h2>
+<nav aria-label="${ja ? 'ブロック目次' : 'Block contents'}"><ul>${links.join('')}</ul></nav>
 ${sections.join('\n')}
 </section>
 </main></body></html>

@@ -38,25 +38,25 @@ List IDs, exact versions and bilingual names.
 
 Read the full definition, including constraints and display hints.
 
-`getDefinition` · REPORTER · `ID = stack, VERSION = 1.0.0`
+`getDefinition` · REPORTER · `ID (STRING) = stack, VERSION (STRING) = 1.0.0`
 
 ### [`initial value of [ID] version [VERSION] as JSON`](https://kubohiroya.github.io/turbowarp-structured-data-catalog/#block-initialValue)
 
 Return the initial value for a new instance.
 
-`initialValue` · REPORTER · `ID = stack, VERSION = 1.0.0`
+`initialValue` · REPORTER · `ID (STRING) = stack, VERSION (STRING) = 1.0.0`
 
 ### [`operations of [ID] version [VERSION]`](https://kubohiroya.github.io/turbowarp-structured-data-catalog/#block-operationIds)
 
 Show operation IDs in declaration order, separated by commas.
 
-`operationIds` · REPORTER · `ID = stack, VERSION = 1.0.0`
+`operationIds` · REPORTER · `ID (STRING) = stack, VERSION (STRING) = 1.0.0`
 
 ### [`check catalog YAML or JSON [SOURCE]`](https://kubohiroya.github.io/turbowarp-structured-data-catalog/#block-validateDefinition)
 
 Return OK or a diagnostic. References use the bundled example inventory. No registration occurs.
 
-`validateDefinition` · REPORTER · `SOURCE = id: stack`
+`validateDefinition` · REPORTER · `SOURCE (STRING) = id: stack`
 
 <!-- END GENERATED BLOCKS -->
 
