@@ -1,0 +1,39 @@
+id: stack
+version: 1.0.0
+name: {ja: スタック, en: Stack}
+description: {ja: 最後に積んだ整数から取り出す, en: Last in first out}
+schema: {type: array, items: {type: integer}}
+initial: []
+operations:
+  - id: push
+    arguments: [{name: value, type: integer}]
+    returns: void
+    precondition: Integer input
+    failure: Reject invalid input without mutation
+    implementationRef: stack.push
+    complexity: {model: dynamic-array, time: "O(1)", case: amortized}
+  - id: pop
+    arguments: []
+    returns: integer
+    precondition: Nonempty
+    failure: Underflow
+    implementationRef: stack.pop
+    complexity: {model: dynamic-array, time: "O(1)", case: amortized}
+  - id: peek
+    arguments: []
+    returns: integer
+    precondition: Nonempty
+    failure: Underflow
+    implementationRef: stack.peek
+    complexity: {model: dynamic-array, time: "O(1)", case: worst}
+  - id: isEmpty
+    arguments: []
+    returns: boolean
+    precondition: Always
+    failure: None
+    implementationRef: stack.isEmpty
+    complexity: {model: dynamic-array, time: "O(1)", case: worst}
+invariants: [{checkRef: stack.check}]
+visualization: {view: stack, direction: bottom-up, highlight: top}
+examples: [depth-first-search]
+exercises: [implement-push]

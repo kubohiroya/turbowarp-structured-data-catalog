@@ -1,0 +1,39 @@
+{
+  "id": "graph",
+  "version": "1.0.0",
+  "name": {"ja": "有向グラフ", "en": "Directed graph"},
+  "description": {"ja": "頂点と辺で閉路を表す", "en": "Explore a directed cycle"},
+  "schema": {
+    "type": "object",
+    "required": ["nodes", "edges"],
+    "additionalProperties": false,
+    "properties": {
+      "nodes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {"id": {"type": "string"}, "label": {"type": "string"}},
+          "required": ["id", "label"]
+        }
+      },
+      "edges": {"type": "array", "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string"}}}
+    }
+  },
+  "initial": {
+    "nodes": [{"id": "a", "label": "点1"}, {"id": "b", "label": "点2"}, {"id": "c", "label": "点3"}],
+    "edges": [["a", "b"], ["b", "c"], ["c", "a"]]
+  },
+  "operations": [{
+    "id": "neighbors",
+    "arguments": [{"name": "id", "type": "string"}],
+    "returns": "array",
+    "precondition": "Known vertex",
+    "failure": "Unknown vertex",
+    "practice": true,
+    "complexity": {"model": "edge-list", "time": "O(E)", "case": "worst"}
+  }],
+  "invariants": [],
+  "visualization": {"view": "graph", "direction": "top-down", "mapping": {"nodes": "$.nodes", "edges": "$.edges"}},
+  "examples": ["depth-first-search", "breadth-first-search"],
+  "exercises": []
+}

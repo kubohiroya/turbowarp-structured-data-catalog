@@ -1,0 +1,18 @@
+id: array
+version: 1.0.0
+name: {ja: 配列, en: Array}
+description: {ja: 0から始まる添字で整数を参照する, en: Read integers by zero-based index}
+schema: {type: array, items: {type: integer}}
+initial: [3, 1, 3, 2]
+operations:
+  - id: read
+    arguments: [{name: index, type: integer}]
+    returns: integer
+    precondition: 0 <= index < length
+    failure: Index out of bounds
+    implementationRef: array.read
+    complexity: {model: random-access-array, time: "O(1)", case: worst}
+invariants: []
+visualization: {view: array, direction: left-right}
+examples: [bubble-sort, binary-search]
+exercises: [find-maximum]

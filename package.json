@@ -1,0 +1,24 @@
+{
+  "name": "@kubohiroya/turbowarp-structured-data-catalog",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MPL-2.0",
+  "description": "Versioned, declarative data structure definitions for TurboWarp Plus",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./examples/*": "./examples/*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@kubohiroya/turbowarp-named-functions": "0.6.4",
+    "@kubohiroya/turbowarp-yaml-json": "0.12.5"
+  },
+  "devDependencies": {"typescript": "5.9.3"}
+}
