@@ -1,0 +1,29 @@
+{
+  "references": {
+    "functions": [
+      "array.read",
+      "stack.push",
+      "stack.pop",
+      "stack.peek",
+      "stack.isEmpty",
+      "stack.check"
+    ],
+    "examples": [
+      "bubble-sort",
+      "binary-search",
+      "depth-first-search",
+      "breadth-first-search"
+    ],
+    "exercises": [
+      "find-maximum",
+      "implement-push",
+      "implement-dequeue"
+    ]
+  },
+  "sources": [
+    "id: array\nversion: 1.0.0\nname: {ja: 配列, en: Array}\ndescription: {ja: 0から始まる添字で整数を参照する, en: Read integers by zero-based index}\nschema: {type: array, items: {type: integer}}\ninitial: [3, 1, 3, 2]\noperations:\n  - id: read\n    arguments: [{name: index, type: integer}]\n    returns: integer\n    precondition: 0 <= index < length\n    failure: Index out of bounds\n    implementationRef: array.read\n    complexity: {model: random-access-array, time: \"O(1)\", case: worst}\ninvariants: []\nvisualization: {view: array, direction: left-right}\nexamples: [bubble-sort, binary-search]\nexercises: [find-maximum]\n",
+    "id: stack\nversion: 1.0.0\nname: {ja: スタック, en: Stack}\ndescription: {ja: 最後に積んだ整数から取り出す, en: Last in first out}\nschema: {type: array, items: {type: integer}}\ninitial: []\noperations:\n  - id: push\n    arguments: [{name: value, type: integer}]\n    returns: void\n    precondition: Integer input\n    failure: Reject invalid input without mutation\n    implementationRef: stack.push\n    complexity: {model: dynamic-array, time: \"O(1)\", case: amortized}\n  - id: pop\n    arguments: []\n    returns: integer\n    precondition: Nonempty\n    failure: Underflow\n    implementationRef: stack.pop\n    complexity: {model: dynamic-array, time: \"O(1)\", case: amortized}\n  - id: peek\n    arguments: []\n    returns: integer\n    precondition: Nonempty\n    failure: Underflow\n    implementationRef: stack.peek\n    complexity: {model: dynamic-array, time: \"O(1)\", case: worst}\n  - id: isEmpty\n    arguments: []\n    returns: boolean\n    precondition: Always\n    failure: None\n    implementationRef: stack.isEmpty\n    complexity: {model: dynamic-array, time: \"O(1)\", case: worst}\ninvariants: [{checkRef: stack.check}]\nvisualization: {view: stack, direction: bottom-up, highlight: top}\nexamples: [depth-first-search]\nexercises: [implement-push]\n",
+    "id: queue\nversion: 1.0.0\nname: {ja: キュー, en: Queue}\ndescription: {ja: 先に入れた整数から取り出す, en: First in first out}\nschema: {type: array, items: {type: integer}}\ninitial: []\noperations:\n  - id: enqueue\n    arguments: [{name: value, type: integer}]\n    returns: void\n    precondition: Integer input\n    failure: Reject invalid input without mutation\n    practice: true\n    complexity: {model: dynamic-array, time: \"O(1)\", case: amortized}\n  - id: dequeue\n    arguments: []\n    returns: integer\n    precondition: Nonempty\n    failure: Underflow\n    practice: true\n    complexity: {model: shift-array, time: \"O(n)\", case: worst}\ninvariants: []\nvisualization: {view: queue, direction: left-right, highlight: front}\nexamples: [breadth-first-search]\nexercises: [implement-dequeue]\n",
+    "{\n  \"id\": \"graph\",\n  \"version\": \"1.0.0\",\n  \"name\": {\"ja\": \"有向グラフ\", \"en\": \"Directed graph\"},\n  \"description\": {\"ja\": \"頂点と辺で閉路を表す\", \"en\": \"Explore a directed cycle\"},\n  \"schema\": {\n    \"type\": \"object\",\n    \"required\": [\"nodes\", \"edges\"],\n    \"additionalProperties\": false,\n    \"properties\": {\n      \"nodes\": {\n        \"type\": \"array\",\n        \"items\": {\n          \"type\": \"object\",\n          \"properties\": {\"id\": {\"type\": \"string\"}, \"label\": {\"type\": \"string\"}},\n          \"required\": [\"id\", \"label\"]\n        }\n      },\n      \"edges\": {\"type\": \"array\", \"items\": {\"type\": \"array\", \"minItems\": 2, \"maxItems\": 2, \"items\": {\"type\": \"string\"}}}\n    }\n  },\n  \"initial\": {\n    \"nodes\": [{\"id\": \"a\", \"label\": \"点1\"}, {\"id\": \"b\", \"label\": \"点2\"}, {\"id\": \"c\", \"label\": \"点3\"}],\n    \"edges\": [[\"a\", \"b\"], [\"b\", \"c\"], [\"c\", \"a\"]]\n  },\n  \"operations\": [{\n    \"id\": \"neighbors\",\n    \"arguments\": [{\"name\": \"id\", \"type\": \"string\"}],\n    \"returns\": \"array\",\n    \"precondition\": \"Known vertex\",\n    \"failure\": \"Unknown vertex\",\n    \"practice\": true,\n    \"complexity\": {\"model\": \"edge-list\", \"time\": \"O(E)\", \"case\": \"worst\"}\n  }],\n  \"invariants\": [],\n  \"visualization\": {\"view\": \"graph\", \"direction\": \"top-down\", \"mapping\": {\"nodes\": \"$.nodes\", \"edges\": \"$.edges\"}},\n  \"examples\": [\"depth-first-search\", \"breadth-first-search\"],\n  \"exercises\": []\n}\n"
+  ]
+}
