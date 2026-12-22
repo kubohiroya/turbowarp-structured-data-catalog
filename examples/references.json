@@ -1,5 +1,0 @@
-{
-  "functions": ["array.read", "stack.push", "stack.pop", "stack.peek", "stack.isEmpty", "stack.check"],
-  "examples": ["bubble-sort", "binary-search", "depth-first-search", "breadth-first-search"],
-  "exercises": ["find-maximum", "implement-push", "implement-dequeue"]
-}
